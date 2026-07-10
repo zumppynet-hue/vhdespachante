@@ -1,0 +1,162 @@
+/* ============================================
+   VH Despachante — Custom Styles
+   (variáveis de marca, animações e utilitários
+   que complementam o Tailwind via CDN)
+   ============================================ */
+
+:root {
+  --radius: 0.9rem;
+
+  /* Paleta de marca VH Despachante */
+  --brand-blue: #0A4FBF;
+  --brand-blue-dark: #073F99;
+  --brand-gold: #FFD400;
+  --brand-gold-soft: #FFE96B;
+  --brand-black: #0A0A0A;
+  --whatsapp: #25D366;
+
+  --background: #FFFFFF;
+  --foreground: #0A0A0A;
+  --secondary: #F4F6FB;
+  --muted-foreground: #4B5563;
+  --border: #E5E7EB;
+
+  --shadow-elegant: 0 20px 60px -20px rgba(10, 79, 191, 0.35);
+  --shadow-gold: 0 12px 40px -12px rgba(255, 212, 0, 0.55);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Shadows / gradients ---------- */
+.shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+.shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+.bg-hero-gradient {
+  background: linear-gradient(120deg, rgba(7, 63, 153, 0.85) 0%, rgba(10, 10, 10, 0.55) 100%);
+}
+
+/* ---------- Glow button ---------- */
+.btn-glow-gold {
+  box-shadow: 0 0 0 0 rgba(255, 212, 0, 0.7);
+  animation: glow-gold 2.4s ease-in-out infinite;
+}
+@keyframes glow-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 0, 0.55); }
+  50% { box-shadow: 0 0 0 14px rgba(255, 212, 0, 0); }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Ping (floating whatsapp) ---------- */
+@keyframes ping-slow {
+  75%, 100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.animate-ping-slow {
+  animation: ping-slow 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---------- Slow spin (process step ring) ---------- */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* ---------- Hero slider ---------- */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+.hero-slide.active {
+  opacity: 1;
+}
+.hero-slide img {
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+.hero-slide.active img {
+  transform: scale(1.08);
+}
+.hero-slide-content {
+  opacity: 0;
+  transform: translateY(16px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.hero-slide-content.active {
+  opacity: 1;
+  transform: translateY(0);
+  position: relative;
+  pointer-events: auto;
+}
+.hero-dot {
+  height: 6px;
+  width: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+.hero-dot.active {
+  width: 40px;
+  background: var(--brand-gold);
+}
+
+/* Utility color helpers (used outside Tailwind arbitrary classes) */
+.text-brand-blue { color: var(--brand-blue); }
+.text-brand-gold { color: var(--brand-gold); }
+.text-brand-black { color: var(--brand-black); }
+.bg-brand-blue { background-color: var(--brand-blue); }
+.bg-brand-blue-dark { background-color: var(--brand-blue-dark); }
+.bg-brand-gold { background-color: var(--brand-gold); }
+.bg-brand-black { background-color: var(--brand-black); }
+.bg-whatsapp { background-color: var(--whatsapp); }
+
+
+html,
+body{
+    overflow-x:hidden;
+}
+
+@media (max-width: 768px) {
+    .shadow-sm {
+        width: 350px !important;
+    }
+}
